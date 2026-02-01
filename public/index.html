@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 My First Cloud App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .status {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .status h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .info-value {
+            color: #764ba2;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        #server-time {
+            font-weight: bold;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">☁️</div>
+        <h1>My First Cloud App</h1>
+        <p class="subtitle">Ứng dụng đầu tiên trên AWS EC2!</p>
+        
+        <div class="status">
+            <h3>✅ Server đang hoạt động!</h3>
+            <p>Chúc mừng! Bạn đã deploy thành công lên Cloud.</p>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label">🖥️ Platform:</span>
+                <span class="info-value">AWS EC2</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">🛠️ Runtime:</span>
+                <span class="info-value">Node.js + Express</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">🕐 Server Time:</span>
+                <span class="info-value" id="server-time">Loading...</span>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="fetchServerInfo()">🔄 Refresh Server Info</button>
+        
+        <p class="footer">Day 1: Lift & Shift - Học Cloud cùng AWS</p>
+    </div>
+    
+    <script>
+        async function fetchServerInfo() {
+            try {
+                const response = await fetch('/api/info');
+                const data = await response.json();
+                document.getElementById('server-time').textContent = data.time;
+            } catch (error) {
+                document.getElementById('server-time').textContent = new Date().toLocaleString('vi-VN');
+            }
+        }
+        
+        // Load server info on page load
+        fetchServerInfo();
+        
+        // Auto refresh every 30 seconds
+        setInterval(fetchServerInfo, 30000);
+    </script>
+</body>
+</html>
