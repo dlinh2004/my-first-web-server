@@ -73,8 +73,8 @@ Sau khi SSH vào EC2, chạy các lệnh sau:
 # Cập nhật hệ thống
 sudo apt update && sudo apt upgrade -y
 
-# Cài Node.js 18
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+# Cài Node.js 20 (LTS - khuyên dùng)
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 
 # Kiểm tra version
@@ -166,6 +166,7 @@ pm2 status          # Xem trạng thái
 pm2 logs            # Xem logs
 pm2 restart all     # Restart ứng dụng
 pm2 stop all        # Dừng ứng dụng
+pm2 stop my-web-app    # Hoặc dừng 1 app cụ thể
 ```
 
 ---
